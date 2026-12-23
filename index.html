@@ -614,23 +614,24 @@ footer{border-top:1px solid var(--filo); padding:34px 0 44px;}
   .burger{display:flex;}
   .nav-cta{display:none;}
 }
-/* En desktop cada caso va en una sola columna: primero la presentación
-   y las funciones (en dos columnas, para que los renglones no queden
-   larguísimos) y debajo todas las capturas en una fila. */
+/* En desktop cada caso va en dos columnas: la descripción y las funciones
+   de un lado, las capturas del otro. Las capturas quedan a la vista
+   mientras se lee la lista (sticky). */
 @media (min-width:981px){
-  .case-body{grid-template-columns:1fr;}
-  .case-body > div:first-child{order:2;}
-  .case-replaces{margin-bottom:14px;}
-  .case-body{gap:26px;}
-  .case-lead{max-width:80ch; font-size:.95rem; margin-bottom:10px;}
-  .feats{grid-template-columns:1fr 1fr; column-gap:40px;}
-  .feats li{font-size:.85rem; padding:6px 0 6px 22px;}
-  .feats li::before{top:6px;}
-  .feats li:nth-last-child(2){border-bottom:none;}
-  .shot-frames{flex-wrap:nowrap; gap:18px;}
-  .phone-frame{flex:1 1 0; max-width:220px;}
-  .tablet-frame{flex-basis:260px; max-width:340px;}
-  .screen-frame{flex-basis:400px; max-width:600px;}
+  .case-body{grid-template-columns:1fr 1fr; gap:clamp(36px,4.5vw,56px); align-items:start;}
+  .case-body > div:first-child{order:2; position:sticky; top:104px;}
+  .case-replaces{margin-bottom:22px;}
+  .case-lead{font-size:.98rem; margin-bottom:14px;}
+  .feats li{font-size:.88rem; padding:8px 0 8px 24px;}
+  .feats li::before{top:8px;}
+  .shot-frames{gap:16px;}
+  /* tres celulares por fila; con tablet, la tablet y dos celulares */
+  .phone-frame{flex:0 1 calc((100% - 32px) / 3); max-width:none;}
+  /* si son solo dos celulares, un poco más grandes */
+  .phone-frame:first-child:nth-last-child(2), .phone-frame:first-child:nth-last-child(2) ~ .phone-frame{flex-basis:calc((100% - 16px) / 2); max-width:205px;}
+  .tablet-frame{flex:0 1 calc(44% - 11px); max-width:none;}
+  .tablet-frame ~ .phone-frame{flex-basis:calc(28% - 11px);}
+  .ambar-screens, .browser-frame{max-width:none; margin-bottom:0;}
 }
 @media (max-width:760px){
   .trust-list{grid-template-columns:1fr 1fr; row-gap:24px;}

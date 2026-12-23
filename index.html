@@ -615,11 +615,13 @@ footer{border-top:1px solid var(--filo); padding:34px 0 44px;}
   .nav-cta{display:none;}
 }
 /* En desktop cada caso va en dos columnas: la descripción y las funciones
-   de un lado, las capturas del otro. Las capturas quedan a la vista
+   de un lado, las capturas del otro, alternando el lado de un caso al siguiente. Las capturas quedan a la vista
    mientras se lee la lista (sticky). */
 @media (min-width:981px){
   .case-body{grid-template-columns:1fr 1fr; gap:clamp(36px,4.5vw,56px); align-items:start;}
   .case-body > div:first-child{order:2; position:sticky; top:104px;}
+  /* intercalados: en los proyectos pares las capturas van a la izquierda */
+  .case:nth-of-type(even) .case-body > div:first-child{order:0;}
   .case-replaces{margin-bottom:22px;}
   .case-lead{font-size:.98rem; margin-bottom:14px;}
   .feats li{font-size:.88rem; padding:8px 0 8px 24px;}

@@ -168,7 +168,7 @@ p{text-wrap:pretty;}
   display:block; text-align:center; font-family:var(--f-mono); font-size:.62rem;
   letter-spacing:.14em; text-transform:uppercase; color:var(--humo-soft); margin:clamp(48px,6vw,72px) 0 18px;
 }
-.hero-carousel{position:relative; max-width:920px; margin:0 auto clamp(40px,5vw,60px); padding:0 60px;}
+.hero-carousel{position:relative; max-width:920px; margin:0 auto; padding:0 60px;}
 .hc-viewport{overflow:hidden; border:1px solid var(--filo); border-top:3px solid var(--oro); background:var(--crema);}
 .hc-slides{display:flex; transition:transform .45s cubic-bezier(.2,.7,.3,1);}
 .hc-slide{flex:0 0 100%; padding:clamp(32px,4vw,48px) clamp(26px,5vw,60px); text-align:center;}
@@ -434,35 +434,6 @@ p{text-wrap:pretty;}
   font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; color:var(--humo-soft);
 }
 
-/* ---------- MARQUEE DE PROYECTOS ---------- */
-.marquee{
-  overflow:hidden; border-top:1px solid var(--filo); border-bottom:1px solid var(--filo);
-  margin:12px 0 46px; background:var(--crema-2);
-}
-.marquee-track{
-  display:flex; width:max-content; animation:marquee-scroll 26s linear infinite;
-}
-.marquee:hover .marquee-track{animation-play-state:paused;}
-.marquee-item{
-  display:flex; align-items:center; gap:10px; white-space:nowrap;
-  padding:16px 34px; font-family:var(--f-display); font-size:1.05rem; font-weight:600;
-  color:var(--tinta); border-right:1px solid var(--filo); cursor:pointer; text-decoration:none;
-  transition:color .2s;
-}
-.marquee-item:hover{color:var(--oro-deep);}
-.marquee-item .mq-tag{
-  font-family:var(--f-mono); font-size:.6rem; letter-spacing:.1em; text-transform:uppercase;
-  color:var(--oro-deep); font-weight:400;
-}
-.marquee-item .mq-dot{width:5px; height:5px; border-radius:50%; background:var(--verde);}
-@keyframes marquee-scroll{
-  from{transform:translateX(0);}
-  to{transform:translateX(-50%);}
-}
-@media (prefers-reduced-motion: reduce){
-  .marquee-track{animation:none;}
-}
-
 /* ---------- ACCESOS RÁPIDOS (píldoras) ---------- */
 .quicklinks{display:flex; flex-wrap:wrap; gap:12px; margin-top:26px;}
 .pill{
@@ -654,8 +625,8 @@ footer{border-top:1px solid var(--filo); padding:34px 0 44px;}
 :focus-visible{outline:2px solid var(--verde-deep); outline-offset:3px;}
 
 /* ---------- CORRECCIÓN: el nav queda fijo (sticky) arriba, así que
-   cualquier sección a la que se salta por ancla (menú, marquee de
-   proyectos) necesita este margen o el título queda tapado detrás
+   cualquier sección a la que se salta por ancla (menú, franja de
+   clientes) necesita este margen o el título queda tapado detrás
    de la barra. Se aplica en las tres resoluciones porque el nav es
    sticky siempre. ---------- */
 section[id], article[id], #trabajo{scroll-margin-top:96px;}
@@ -905,27 +876,6 @@ html, body{overflow-x:clip;} /* que lo que entra de costado no haga correr la p�
 
 <section class="sec" id="proyectos" style="padding-top:34px;">
   <div class="shell">
-
-    <div class="marquee" role="presentation">
-      <div class="marquee-track">
-        <a href="#che-taxi" class="marquee-item"><span class="mq-dot"></span>CHE! TAXI!<span class="mq-tag">Transporte</span></a>
-        <a href="#sistema-ambar" class="marquee-item"><span class="mq-dot"></span>Sistema AMBAR<span class="mq-tag">Gastronomía</span></a>
-        <a href="#agenda-docente" class="marquee-item"><span class="mq-dot"></span>Agenda Docente<span class="mq-tag">Educación</span></a>
-        <a href="#yuyitos" class="marquee-item"><span class="mq-dot"></span>Yuyitos y algo más<span class="mq-tag">Comercio</span></a>
-        <a href="#el-bohemio" class="marquee-item"><span class="mq-dot"></span>El Bohemio MDQ<span class="mq-tag">Turismo</span></a>
-        <a href="#my-lyrics-box" class="marquee-item"><span class="mq-dot"></span>My Lyrics Box<span class="mq-tag">Música</span></a>
-        <a href="#my-band-box" class="marquee-item"><span class="mq-dot"></span>My Band Box<span class="mq-tag">Música</span></a>
-        <a href="#vera-bocados" class="marquee-item"><span class="mq-dot"></span>Vera Bocados<span class="mq-tag">Tienda online</span></a>
-        <a href="#che-taxi" class="marquee-item"><span class="mq-dot"></span>CHE! TAXI!<span class="mq-tag">Transporte</span></a>
-        <a href="#sistema-ambar" class="marquee-item"><span class="mq-dot"></span>Sistema AMBAR<span class="mq-tag">Gastronomía</span></a>
-        <a href="#agenda-docente" class="marquee-item"><span class="mq-dot"></span>Agenda Docente<span class="mq-tag">Educación</span></a>
-        <a href="#yuyitos" class="marquee-item"><span class="mq-dot"></span>Yuyitos y algo más<span class="mq-tag">Comercio</span></a>
-        <a href="#el-bohemio" class="marquee-item"><span class="mq-dot"></span>El Bohemio MDQ<span class="mq-tag">Turismo</span></a>
-        <a href="#my-lyrics-box" class="marquee-item"><span class="mq-dot"></span>My Lyrics Box<span class="mq-tag">Música</span></a>
-        <a href="#my-band-box" class="marquee-item"><span class="mq-dot"></span>My Band Box<span class="mq-tag">Música</span></a>
-        <a href="#vera-bocados" class="marquee-item"><span class="mq-dot"></span>Vera Bocados<span class="mq-tag">Tienda online</span></a>
-      </div>
-    </div>
 
     <article class="case" id="che-taxi">
       <div class="case-top">

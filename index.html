@@ -239,12 +239,18 @@ p{text-wrap:pretty;}
 }
 
 /* ---------- TIRA ---------- */
-.strip{background:var(--verde); border-bottom:none;}
-.strip-in{display:grid; grid-template-columns:repeat(2,1fr);}
-.stat{padding:22px 0; text-align:center; position:relative;}
-.stat + .stat::before{content:''; position:absolute; left:0; top:24%; bottom:24%; width:1px; background:rgba(255,255,255,.3);}
-.stat .n{font-family:var(--f-display); font-size:clamp(1.6rem,2.8vw,2.1rem); font-weight:600; color:#fff; line-height:1; letter-spacing:-.02em;}
-.stat .l{font-family:var(--f-mono); font-size:.63rem; letter-spacing:.13em; text-transform:uppercase; color:rgba(255,255,255,.82); margin-top:8px;}
+/* "Confían en nosotros": quienes ya usan lo que hicimos. Naranja oscuro para que el blanco se lea bien. */
+.trust{background:var(--verde-deep);}
+.trust-in{padding-top:26px; padding-bottom:30px; text-align:center;}
+.trust-head{font-family:var(--f-mono); font-size:.68rem; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:#fff; margin-bottom:20px;}
+.trust-list{list-style:none; display:grid; grid-template-columns:repeat(4,1fr);}
+.trust-item{position:relative; padding:2px 14px;}
+.trust-item + .trust-item::before{content:''; position:absolute; left:0; top:8%; bottom:8%; width:1px; background:rgba(255,255,255,.3);}
+.trust-item a{display:block; text-decoration:none; color:#fff;}
+.trust-item b{display:block; font-family:var(--f-display); font-weight:600; font-size:clamp(1.15rem,2vw,1.5rem); letter-spacing:-.015em; line-height:1.15; text-wrap:balance;}
+.trust-item span{display:block; margin-top:8px; font-family:var(--f-mono); font-size:.62rem; letter-spacing:.13em; text-transform:uppercase;}
+.trust-item a:hover b{text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px;}
+.trust a:focus-visible{outline-color:#fff;}
 .scroll-cue{
   text-align:center; padding:14px 0; font-family:var(--f-mono); font-size:.68rem;
   letter-spacing:.1em; text-transform:uppercase; color:var(--humo-soft); background:var(--papel);
@@ -443,7 +449,7 @@ p{text-wrap:pretty;}
 .marquee-item{
   display:flex; align-items:center; gap:10px; white-space:nowrap;
   padding:16px 34px; font-family:var(--f-display); font-size:1.05rem; font-weight:600;
-  color:var(--tinta); border-right:1px solid var(--filo); cursor:pointer;
+  color:var(--tinta); border-right:1px solid var(--filo); cursor:pointer; text-decoration:none;
   transition:color .2s;
 }
 .marquee-item:hover{color:var(--oro-deep);}
@@ -627,10 +633,8 @@ footer{border-top:1px solid var(--filo); padding:34px 0 44px;}
   .screen-frame{flex-basis:400px; max-width:600px;}
 }
 @media (max-width:760px){
-  .strip-in{grid-template-columns:1fr;}
-  .stat{padding:22px 0; border-bottom:1px solid rgba(255,255,255,.25);}
-  .stat:last-child{border-bottom:none;}
-  .stat + .stat::before{display:none;}
+  .trust-list{grid-template-columns:1fr 1fr; row-gap:24px;}
+  .trust-item:nth-child(odd)::before{display:none;}
   .steps{grid-template-columns:1fr;}
   .row2{grid-template-columns:1fr;}
   .ledger-row{grid-template-columns:1fr auto; row-gap:4px;}
@@ -883,10 +887,15 @@ html, body{overflow-x:clip;} /* que lo que entra de costado no haga correr la p�
   </div>
 </section>
 
-<div class="strip">
-  <div class="shell strip-in">
-    <div class="stat"><div class="n">100%</div><div class="l" data-en="custom-built">desarrollo a medida</div></div>
-    <div class="stat"><div class="n" style="font-size:clamp(1.5rem,2.6vw,2.1rem)" data-en="24–48 hrs">24–48 hs</div><div class="l" data-en="response time to every inquiry">tiempo de respuesta a cada consulta</div></div>
+<div class="trust">
+  <div class="shell trust-in">
+    <p class="trust-head" data-en="Trusted by">Confían en nosotros</p>
+    <ul class="trust-list">
+      <li class="trust-item"><a href="#che-taxi"><b>CHE! TAXI!</b><span data-en="Transport">Transporte</span></a></li>
+      <li class="trust-item"><a href="#yuyitos"><b>Yuyitos y algo más</b><span data-en="Retail">Comercio</span></a></li>
+      <li class="trust-item"><a href="#el-bohemio"><b>El Bohemio MDQ</b><span data-en="Tourism">Turismo</span></a></li>
+      <li class="trust-item"><a href="#vera-bocados"><b>Vera Bocados</b><span data-en="Online shop">Tienda online</span></a></li>
+    </ul>
   </div>
 </div>
 <div class="scroll-cue" data-en="Projects in use ↓">Proyectos en funcionamiento ↓</div>
@@ -1287,7 +1296,7 @@ html, body{overflow-x:clip;} /* que lo que entra de costado no haga correr la p�
   <div class="shell contact-grid">
     <div class="contact-copy">
       <h2 class="display" data-en="What&#39;s wasting your time?">¿Qué te está haciendo perder tiempo?</h2>
-      <p data-en="Describe it in your own words, no jargon needed. From there, your case is analysed and a tailored proposal is prepared.">Describilo con tus palabras, sin tecnicismos. A partir de ahí se analiza tu caso y se elabora una propuesta a medida.</p>
+      <p data-en="Describe it in your own words, no jargon needed. From there, your case is analysed and a tailored proposal is prepared. We reply to every inquiry within 24 to 48 hours.">Describilo con tus palabras, sin tecnicismos. A partir de ahí se analiza tu caso y se elabora una propuesta a medida. Respondemos cada consulta en 24 a 48 hs.</p>
       <div class="contact-direct">
         <span class="k" data-en="Contact email">Correo de contacto</span>
         <a href="mailto:hola@estudioamdev.com.ar">hola@estudioamdev.com.ar</a>
@@ -1551,7 +1560,7 @@ html, body{overflow-x:clip;} /* que lo que entra de costado no haga correr la p�
   if(still || !('IntersectionObserver' in window)) return;
 
   // Bloques que aparecen al bajar; los hermanos entran escalonados.
-  var groups = ['.wa-chip', '#trabajo', '.hero-carousel', '.stat', '.band-quote', '.step', '.sec-head', '.tier', '.budget-note', '.pay-head', '.pay-list li', '.contact-copy', '#form'];
+  var groups = ['.wa-chip', '#trabajo', '.hero-carousel', '.trust-item', '.band-quote', '.step', '.sec-head', '.tier', '.budget-note', '.pay-head', '.pay-list li', '.contact-copy', '#form'];
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(e){
       if(!e.isIntersecting) return;
@@ -1568,21 +1577,6 @@ html, body{overflow-x:clip;} /* que lo que entra de costado no haga correr la p�
       io.observe(el);
     });
   });
-
-  // El 100% cuenta desde cero cuando aparece.
-  var n = document.querySelector('.stat .n');
-  if(n && n.textContent.trim() === '100%'){
-    new IntersectionObserver(function(entries, o){
-      if(!entries[0].isIntersecting) return;
-      o.disconnect();
-      var t0 = performance.now();
-      (function step(t){
-        var k = Math.min((t - t0) / 1200, 1);
-        n.textContent = Math.round(100 * (1 - Math.pow(1 - k, 3))) + '%';
-        if(k < 1) requestAnimationFrame(step);
-      })(t0);
-    }, {threshold:0.6}).observe(n);
-  }
 })();
 </script>
 </body>

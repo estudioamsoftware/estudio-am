@@ -505,7 +505,7 @@ p{text-wrap:pretty;}
 .wa-float svg{width:30px; height:30px; fill:#fff;}
 
 /* ---------- SELECTOR DE PROYECTO ---------- */
-.wa-picker{margin-top:26px;}
+.wa-picker{border-top:1px solid var(--verde-linea); padding-top:18px;}
 .wa-picker-head{
   font-family:var(--f-mono); font-size:.62rem; letter-spacing:.14em; text-transform:uppercase;
   color:var(--humo-soft); display:block; margin-bottom:14px;
@@ -552,7 +552,7 @@ html:not(:lang(en)) .only-en{display:none;}
 .contact-grid{display:grid; grid-template-columns:.9fr 1.1fr; gap:clamp(34px,5vw,70px); align-items:start;}
 .contact-copy h2{font-family:var(--f-display); font-size:clamp(1.9rem,3.6vw,2.8rem); font-weight:600; letter-spacing:-.024em; line-height:1.06; margin:18px 0;}
 .contact-copy p{color:var(--humo); max-width:38ch; margin-bottom:26px;}
-.contact-direct{border-top:1px solid var(--verde-linea); padding-top:18px;}
+.contact-direct{margin-top:26px;}
 .contact-direct .k{font-family:var(--f-mono); font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; color:var(--humo-soft); display:block; margin-bottom:6px;}
 .contact-direct a{font-weight:600; text-decoration:none; border-bottom:1.5px solid var(--verde); color:var(--verde-deep);}
 
@@ -566,7 +566,7 @@ form{display:grid; gap:16px; background:var(--blanco); padding:clamp(24px,3vw,34
 }
 .f textarea{min-height:132px; resize:vertical;}
 .f input:focus, .f select:focus, .f textarea:focus{
-  outline:none; border-color:var(--verde); box-shadow:0 0 0 3px rgba(140,39,64,.18);
+  outline:none; border-color:var(--verde); box-shadow:0 0 0 3px rgba(200,118,26,.22);
 }
 .send{
   background:var(--verde); color:#fff; border:none; border-radius:2px;
@@ -574,6 +574,13 @@ form{display:grid; gap:16px; background:var(--blanco); padding:clamp(24px,3vw,34
   cursor:pointer; transition:background .22s, transform .18s;
 }
 .send:hover{background:var(--verde-deep); transform:translateY(-2px);}
+.send{display:flex; align-items:center; justify-content:center; gap:10px;}
+.send svg{width:21px; height:21px; fill:#fff; flex:0 0 auto;}
+.send-alt{justify-self:center; background:none; border:none; padding:8px 10px; cursor:pointer; font-family:var(--f-body); font-size:.88rem; color:var(--verde-deep); text-decoration:underline; text-underline-offset:3px;}
+.send-alt:hover{color:var(--tinta);}
+.form-done{display:none; padding:12px 14px; background:var(--verde-tinte); border-left:3px solid var(--verde); font-size:.9rem;}
+.form-done.on{display:block;}
+.form-done a{color:var(--verde-deep); font-weight:600; cursor:pointer;}
 .hint{font-size:.78rem; color:var(--humo);}
 
 footer{border-top:1px solid var(--filo); padding:34px 0 44px;}
@@ -806,7 +813,7 @@ html, body{overflow-x:clip;} /* que lo que entra de costado no haga correr la p�
         <h1 class="display" data-en="Not just another app.<br><span class=&quot;hl&quot;>Your app.</span>">No es una app más.<br><span class="hl">Es la tuya.</span></h1>
         <p class="hero-sub" data-en="We build apps and websites for the day-to-day running of your business: <strong>sales, stock, bookings, attendance and invoicing</strong>. No jargon and no filler features — clear tools you use from your phone that put you in control of your work.">Desarrollamos aplicaciones y sitios web para la operación diaria de tu negocio: <strong>ventas, stock, reservas, asistencia y facturación</strong>. Sin tecnicismos ni funciones de relleno: herramientas claras, que se usan desde el celular y te dan el control de tu trabajo.</p>
         <div class="hero-actions">
-          <a href="#contacto" class="btn btn-solid" data-en="Book a consultation <span class=&quot;btn-arrow&quot;>→</span>">Solicitá una consulta <span class="btn-arrow">→</span></a>
+          <a href="#contacto" class="btn btn-solid" data-en="Get a quote <span class=&quot;btn-arrow&quot;>→</span>">Pedir presupuesto <span class="btn-arrow">→</span></a>
           <a href="#proyectos" class="btn btn-line" data-en="See projects">Ver proyectos</a>
         </div>
       </div>
@@ -1293,12 +1300,8 @@ html, body{overflow-x:clip;} /* que lo que entra de costado no haga correr la p�
     <div class="contact-copy">
       <h2 class="display" data-en="What&#39;s wasting your time?">¿Qué te está haciendo perder tiempo?</h2>
       <p data-en="Describe it in your own words, no jargon needed. From there, your case is analysed and a tailored proposal is prepared. We reply to every inquiry within 24 to 48 hours.">Describilo con tus palabras, sin tecnicismos. A partir de ahí se analiza tu caso y se elabora una propuesta a medida. Respondemos cada consulta en 24 a 48 hs.</p>
-      <div class="contact-direct">
-        <span class="k" data-en="Contact email">Correo de contacto</span>
-        <a href="mailto:hola@estudioamdev.com.ar">hola@estudioamdev.com.ar</a>
-      </div>
       <div class="wa-picker">
-        <span class="wa-picker-head" data-en="Or via WhatsApp, by project type">También por WhatsApp, según el tipo de proyecto</span>
+        <span class="wa-picker-head" data-en="Via WhatsApp, by project type">Por WhatsApp, según el tipo de proyecto</span>
         <div class="wa-chips">
           <a class="wa-chip" target="_blank" rel="noopener" data-en="<span class=&quot;wa-chip-ico&quot;>&#128187;</span>A website" href="https://wa.me/5492236858197?text=%C2%A1Hola%21%20Les%20escribo%20desde%20la%20web%20de%20Estudio%20AM%20por%20un%20sitio%20web%20para%20mi%20negocio."><span class="wa-chip-ico">💻</span>Un sitio web</a>
           <a class="wa-chip" target="_blank" rel="noopener" data-en="<span class=&quot;wa-chip-ico&quot;>&#128241;</span>A custom app" href="https://wa.me/5492236858197?text=%C2%A1Hola%21%20Les%20escribo%20desde%20la%20web%20de%20Estudio%20AM%20por%20una%20app%20a%20medida%20para%20mi%20negocio."><span class="wa-chip-ico">📱</span>Una app a medida</a>
@@ -1306,28 +1309,34 @@ html, body{overflow-x:clip;} /* que lo que entra de costado no haga correr la p�
           <a class="wa-chip" target="_blank" rel="noopener" data-en="<span class=&quot;wa-chip-ico&quot;>&#128722;</span>An online store" href="https://wa.me/5492236858197?text=%C2%A1Hola%21%20Les%20escribo%20desde%20la%20web%20de%20Estudio%20AM%20por%20una%20tienda%20online."><span class="wa-chip-ico">🛒</span>Una tienda online</a>
         </div>
       </div>
+      <div class="contact-direct">
+        <span class="k" data-en="Or by email">O por correo</span>
+        <a href="mailto:hola@estudioamdev.com.ar">hola@estudioamdev.com.ar</a>
+      </div>
     </div>
 
     <form id="form">
       <div class="row2">
         <div class="f"><label for="name" data-en="Name">Nombre</label><input type="text" id="name" required autocomplete="name"></div>
-        <div class="f"><label for="email">Email</label><input type="email" id="email" required autocomplete="email"></div>
-      </div>
-      <div class="f">
-        <label for="type" data-en="What you need">Qué necesitás</label>
-        <select id="type">
-          <option data-en="A custom management app">Una app de gestión a medida</option>
-          <option data-en="A website">Un sitio web</option>
-          <option data-en="Improve something I already have">Mejorar algo que ya tengo</option>
-          <option data-en="I&#39;m not sure yet, I&#39;d like some advice">Todavía no lo tengo definido, quiero asesoramiento</option>
-        </select>
+        <div class="f">
+          <label for="type" data-en="What you need">Qué necesitás</label>
+          <select id="type">
+            <option data-en="A custom management app">Una app de gestión a medida</option>
+            <option data-en="A website">Un sitio web</option>
+            <option data-en="An online store">Una tienda online</option>
+            <option data-en="Improve something I already have">Mejorar algo que ya tengo</option>
+            <option data-en="I&#39;m not sure yet, I&#39;d like some advice">Todavía no lo tengo definido, quiero asesoramiento</option>
+          </select>
+        </div>
       </div>
       <div class="f">
         <label for="msg" data-en="Tell us about your project">Contanos sobre tu proyecto</label>
         <textarea id="msg" required placeholder="¿Cómo lo hacés hoy y qué te gustaría que fuera distinto?" data-en-placeholder="How do you do it today, and what would you like to be different?"></textarea>
       </div>
-      <button type="submit" class="send" data-en="Send inquiry">Enviar consulta</button>
-      <p class="hint" data-en="Sending this opens your email app with the message already written. You just need to confirm it.">Al enviar se abre tu correo con el mensaje ya escrito. Solo tenés que confirmarlo.</p>
+      <button type="submit" class="send"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.8 14.05c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.81-.11-.42-.13-.95-.31-1.64-.6-2.88-1.24-4.76-4.13-4.9-4.32-.14-.19-1.17-1.55-1.17-2.96 0-1.4.74-2.09 1-2.38.26-.28.57-.35.76-.35.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.52 1.9 1.05.94 1.93 1.23 2.21 1.37.28.14.44.12.6-.07.17-.19.72-.84.91-1.13.19-.28.38-.24.64-.14.26.09 1.66.78 1.94.93.28.14.47.21.54.33.07.12.07.68-.17 1.36z"/></svg><span data-en="Send via WhatsApp">Enviar por WhatsApp</span></button>
+      <p class="hint" data-en="Sending opens WhatsApp with the message already written. You just need to tap send.">Al enviar se abre WhatsApp con el mensaje ya escrito. Solo tenés que tocar enviar.</p>
+      <p class="form-done" id="formDone" role="status"><span data-en="WhatsApp opened with your message.">Se abrió WhatsApp con tu mensaje.</span> <a id="formAgain" target="_blank" rel="noopener" data-en="Didn&#39;t open? Tap here.">¿No se abrió? Tocá acá.</a></p>
+      <button type="button" class="send-alt" id="sendMail" data-en="I&#39;d rather send it by email">Prefiero enviarlo por mail</button>
     </form>
   </div>
 </section>
@@ -1465,15 +1474,31 @@ html, body{overflow-x:clip;} /* que lo que entra de costado no haga correr la p�
     Array.prototype.forEach.call(cases, function(c){ c.classList.add('seen'); });
   }
 
-  document.getElementById('form').addEventListener('submit', function(e){
-    e.preventDefault();
-    var n = document.getElementById('name').value;
-    var m = document.getElementById('email').value;
+  // El formulario sale por WhatsApp, con el mensaje ya escrito (el correo queda como alternativa).
+  var form = document.getElementById('form');
+  function formData(){
+    var en = document.documentElement.lang === 'en';
+    var n = document.getElementById('name').value.trim();
     var t = document.getElementById('type').value;
-    var x = document.getElementById('msg').value;
-    var subject = encodeURIComponent('Consulta desde el sitio — ' + t);
-    var body = encodeURIComponent('Nombre: ' + n + '\nEmail: ' + m + '\nNecesita: ' + t + '\n\n' + x);
-    window.location.href = 'mailto:hola@estudioamdev.com.ar?subject=' + subject + '&body=' + body;
+    var x = document.getElementById('msg').value.trim();
+    return {
+      en: en, type: t,
+      text: (en ? 'Hi! I\'m ' + n + '. I\'m writing from the Estudio AM website.\nI need: ' + t
+                : '¡Hola! Soy ' + n + '. Les escribo desde la web de Estudio AM.\nNecesito: ' + t) + '\n\n' + x
+    };
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var url = 'https://wa.me/5492236858197?text=' + encodeURIComponent(formData().text);
+    document.getElementById('formAgain').href = url;
+    document.getElementById('formDone').classList.add('on');
+    var w = window.open(url, '_blank');
+    if (!w) window.location.href = url; // si el navegador no deja abrir otra pestaña
+  });
+  document.getElementById('sendMail').addEventListener('click', function(){
+    if (!form.reportValidity()) return;
+    var d = formData();
+    window.location.href = 'mailto:hola@estudioamdev.com.ar?subject=' + encodeURIComponent((d.en ? 'Inquiry from the website — ' : 'Consulta desde el sitio — ') + d.type) + '&body=' + encodeURIComponent(d.text);
   });
 })();
 </script>

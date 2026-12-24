@@ -448,6 +448,7 @@ p{text-wrap:pretty;}
 .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--filo); border:1px solid var(--filo);}
 .step{background:var(--papel); padding:28px 20px 26px;}
 .step .num{font-family:var(--f-mono); font-size:.69rem; letter-spacing:.14em; color:var(--oro-texto); margin-bottom:14px; display:block;}
+.steps-note{margin-top:clamp(26px,3.5vw,38px); padding-top:20px; border-top:1px dashed var(--filo); text-align:center; font-family:var(--f-display); font-size:clamp(1.02rem,1.5vw,1.16rem); font-weight:600; color:var(--tinta); text-wrap:balance;}
 .step h4{font-family:var(--f-display); font-size:1.16rem; font-weight:600; letter-spacing:-.015em; margin-bottom:8px;}
 .step p{font-size:.9rem; color:var(--humo);}
 
@@ -1130,6 +1131,7 @@ html, body{overflow-x:clip;}
       <div class="step"><span class="num" data-en="STEP 03">PASO 03</span><h4 data-en="Development">Desarrollo</h4><p data-en="We build the system and show you progress at each stage, so we can confirm it&#39;s heading the right way.">Construimos el sistema y te mostramos avances en cada etapa para validar que vamos en la dirección correcta.</p></div>
       <div class="step"><span class="num" data-en="STEP 04">PASO 04</span><h4 data-en="Delivery and support">Entrega y soporte</h4><p data-en="We deliver the system up and running, and support you with any adjustments you need afterwards.">Entregamos el sistema funcionando y te acompañamos con los ajustes que necesites después.</p></div>
     </div>
+    <p class="steps-note" data-en="At every step you talk directly with whoever is building your project. No salespeople, no middlemen.">En los cuatro pasos hablás directo con quien desarrolla tu proyecto. Sin vendedores ni intermediarios.</p>
   </div>
 </section>
 
@@ -1474,7 +1476,7 @@ html, body{overflow-x:clip;}
   if(still || !('IntersectionObserver' in window)) return;
 
   // Bloques que aparecen al bajar; los hermanos entran escalonados.
-  var groups = ['.hero-proof', '.wa-chip', '#trabajo', '.trust-item', '.band-quote', '.step', '.sec-head', '.tier', '.budget-note', '.pay-head', '.pay-list li', '.contact-copy', '#form'];
+  var groups = ['.hero-proof', '.wa-chip', '#trabajo', '.trust-item', '.band-quote', '.step', '.steps-note', '.sec-head', '.tier', '.budget-note', '.pay-head', '.pay-list li', '.contact-copy', '#form'];
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(e){
       if(!e.isIntersecting) return;

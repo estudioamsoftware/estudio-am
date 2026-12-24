@@ -18,3 +18,7 @@ Referencia aprobada: `piezas/tarjeta-facebook.html` → `piezas/tarjeta-facebook
 - Estética del sitio: fondo papel `#F5F1EA`, naranja `#C8761A` / `#A6600F`, tinta `#14110F`; Fraunces para títulos, Instrument Sans para texto, Azeret Mono para etiquetas.
 - El llamado a la acción lleva a la web (`estudioamdev.com.ar`), grande en una franja naranja abajo.
 - Para generar la imagen: renderizar el HTML con Playwright (Chromium) a PNG.
+
+## Vista previa al compartir el link
+
+`og-estudio-am.png` y `og-estudio-am-en.png` (1200×630, en la raíz) son la imagen que aparece al pegar el link en WhatsApp o redes. Salen de `piezas/vista-previa.html` (con `?en` para la versión en inglés), renderizado con Playwright. Si cambia el titular del sitio, regenerarlas.

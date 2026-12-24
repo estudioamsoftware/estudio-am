@@ -163,31 +163,6 @@ p{text-wrap:pretty;}
 .hp-q{font-family:var(--f-display); font-size:clamp(1.12rem,1.7vw,1.32rem); line-height:1.45; color:var(--tinta);}
 .hp-a{margin-top:18px; padding-top:16px; border-top:1px dashed var(--filo); font-size:.95rem; font-weight:600;}
 
-/* ---------- CARRUSEL "QUE HAGO" ---------- */
-.hc-eyebrow{
-  display:block; text-align:center; font-family:var(--f-mono); font-size:.62rem;
-  letter-spacing:.14em; text-transform:uppercase; color:var(--humo-soft); margin:clamp(48px,6vw,72px) 0 18px;
-}
-.hero-carousel{position:relative; max-width:920px; margin:0 auto; padding:0 60px;}
-.hc-viewport{overflow:hidden; border:1px solid var(--filo); border-top:3px solid var(--oro); background:var(--crema);}
-.hc-slides{display:flex; transition:transform .45s cubic-bezier(.2,.7,.3,1);}
-.hc-slide{flex:0 0 100%; padding:clamp(32px,4vw,48px) clamp(26px,5vw,60px); text-align:center;}
-.hc-slide .svc-mark{display:block;}
-.hc-slide h3{font-family:var(--f-display); font-size:1.4rem; font-weight:600; letter-spacing:-.015em; margin:14px 0 12px;}
-.hc-slide p{color:var(--humo); font-size:.98rem; max-width:52ch; margin:0 auto;}
-.hc-arrow{
-  position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; border-radius:50%;
-  background:var(--crema); border:1px solid var(--filo); display:flex; align-items:center; justify-content:center;
-  cursor:pointer; font-size:1.2rem; color:var(--tinta); transition:background .18s, border-color .18s;
-}
-.hc-arrow:hover{background:var(--verde-tinte); border-color:var(--verde);}
-.hc-prev{left:0;}
-.hc-next{right:0;}
-.hc-dots{display:flex; justify-content:center; gap:9px; margin-top:18px;}
-.hc-dot{width:8px; height:8px; border-radius:50%; background:var(--filo); border:none; padding:0; cursor:pointer; position:relative;}
-/* área táctil más grande sin cambiar el tamaño visible del punto */
-.hc-dot::before{content:''; position:absolute; top:-14px; left:-14px; right:-14px; bottom:-14px;}
-.hc-dot.active{background:var(--oro-deep);}
 .hero-sub{margin-top:26px; font-size:clamp(1.02rem,1.5vw,1.16rem); color:var(--humo); max-width:44ch;}
 .hero-sub strong{color:var(--tinta); font-weight:600;}
 .hero-actions{display:flex; gap:12px; margin-top:34px; flex-wrap:wrap;}
@@ -260,13 +235,6 @@ p{text-wrap:pretty;}
 .sec-head h2{font-family:var(--f-display); font-weight:600; font-size:clamp(1.75rem,3.4vw,2.7rem); letter-spacing:-.022em; line-height:1.08;}
 .sec-head p{margin-top:14px; color:var(--humo);}
 
-/* ---------- SERVICIOS ---------- */
-.svc{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--filo); border:1px solid var(--filo); border-top:3px solid var(--oro);}
-.svc-item{background:var(--crema); padding:clamp(26px,3vw,36px); transition:background .3s;}
-.svc-item:hover{background:var(--crema-2);}
-.svc-item h3{font-family:var(--f-display); font-size:1.28rem; font-weight:600; letter-spacing:-.015em; margin:16px 0 12px;}
-.svc-item p{color:var(--humo); font-size:.94rem;}
-.svc-mark{font-family:var(--f-mono); font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; color:var(--oro-deep);}
 
 /* ---------- PROYECTOS ---------- */
 .case{
@@ -570,13 +538,10 @@ footer{border-top:1px solid var(--filo); padding:34px 0 44px;}
   .hero-grid{grid-template-columns:1fr; gap:44px;}
   .hero-visual{max-width:520px;}
   .hero-proof{grid-template-columns:1fr; gap:26px;}
-  .hero-carousel{padding:0 46px;}
-  .hc-arrow{width:40px; height:40px; font-size:1rem;}
   .case-body{grid-template-columns:1fr; gap:26px;}
   .shot{max-width:460px;}
   .steps{grid-template-columns:1fr 1fr;}
   .contact-grid{grid-template-columns:1fr;}
-  .svc{grid-template-columns:1fr;}
   .budget-grid{grid-template-columns:1fr; gap:38px;}
 }
 @media (max-width:980px){
@@ -654,12 +619,6 @@ section[id], article[id], #trabajo{scroll-margin-top:96px;}
   .ledger-row{grid-template-columns:1fr; row-gap:4px;}
   .new{text-align:left;}
   .ledger-head span:last-child{display:none;}
-  /* carrusel: flechas abajo junto a los puntos, así el texto usa todo el ancho */
-  .hero-carousel{padding:0;}
-  .hc-arrow{top:auto; bottom:-14px; transform:none;}
-  .hc-prev{left:calc(50% - 100px);}
-  .hc-next{right:calc(50% - 100px);}
-  .hc-dots{min-height:40px; align-items:center;}
   /* capturas en una sola fila (tres celulares, o la tablet y dos celulares): ocupan
      mucho menos alto y se agrandan al tocarlas */
   .shot-frames{gap:12px;}
@@ -748,10 +707,6 @@ html, body{overflow-x:clip;} /* que lo que entra de costado no haga correr la p�
 .step.reveal, .wa-chip.reveal, .pay-list li.reveal{transform:translateX(-110px);}
 .tier.reveal{transform:translateX(110px);}
 .step.reveal.seen, .wa-chip.reveal.seen, .pay-list li.reveal.seen, .tier.reveal.seen{transform:none;}
-/* carrusel: el texto de cada tema entra deslizándose */
-.hc-slide.active .svc-mark, .hc-slide.active h3, .hc-slide.active p{animation:inRight .9s cubic-bezier(.25,.8,.35,1) backwards;}
-.hc-slide.active h3{animation-delay:.12s;}
-.hc-slide.active p{animation-delay:.24s;}
 @media (prefers-reduced-motion:reduce){
   .reveal, .case .phone-frame, .case .tablet-frame, .case .browser-frame{opacity:1; transform:none;}
   .hero-grid h1 .hl{background-size:100% 3px;}
@@ -775,7 +730,6 @@ html, body{overflow-x:clip;} /* que lo que entra de costado no haga correr la p�
       <span></span><span></span><span></span>
     </button>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#trabajo" data-en="Services">Servicios</a></li>
       <li><a href="#proyectos" data-en="Projects">Proyectos</a></li>
       <li><a href="#proceso" data-en="Process">Proceso</a></li>
       <li><a href="#presupuesto" data-en="Budget">Presupuesto</a></li>
@@ -828,44 +782,9 @@ html, body{overflow-x:clip;} /* que lo que entra de costado no haga correr la p�
       </div>
     </div>
 
-    <div id="trabajo" style="margin:0 auto clamp(28px,4vw,44px); text-align:center;">
+    <div id="trabajo" style="margin:0 auto; text-align:center;">
       <h2 class="display" style="font-size:clamp(1.8rem,3.2vw,2.45rem); margin:0 0 18px; text-wrap:balance;" data-en="Software built for real work.">Software pensado para el trabajo real.</h2>
       <p style="font-size:clamp(1rem,1.4vw,1.1rem); line-height:1.6; color:var(--humo); margin:0; text-wrap:pretty;" data-en="Every tool we build starts from a concrete situation. None began as an abstract idea — each one started with someone saying &quot;this is costing me hours.&quot;">Cada herramienta que desarrollamos parte de una situación concreta. Ninguna nació de una idea abstracta: todas empezaron con alguien diciendo «esto me está haciendo perder horas».</p>
-    </div>
-
-    <div class="hero-carousel">
-      <button class="hc-arrow hc-prev" type="button" aria-label="Anterior">←</button>
-      <div class="hc-viewport">
-        <div class="hc-slides">
-          <div class="hc-slide">
-            <span class="svc-mark" data-en="Management">Gestión</span>
-            <h3 data-en="Management apps">Aplicaciones de gestión</h3>
-            <p data-en="Sales, cash-up, stock, bookings, attendance and expenses. Everything you track today on paper or in spreadsheets that are hard to keep up, organised in an app that fits in your pocket.">Ventas, caja, stock, reservas, asistencia y gastos. Todo lo que hoy registrás en papel o en planillas difíciles de mantener, ordenado en una aplicación que llevás en el bolsillo.</p>
-          </div>
-          <div class="hc-slide">
-            <span class="svc-mark" data-en="Web and Android">Web y Android</span>
-            <h3 data-en="Web or native apps">Apps web o nativas</h3>
-            <p data-en="Web, to use from the browser on any device, or native for Android, available on Google Play. We choose together whichever suits your project best.">Web, para usar desde el navegador de cualquier dispositivo, o nativa para Android, disponible en Google Play. Elegimos juntos la que mejor se adapte a tu proyecto.</p>
-          </div>
-          <div class="hc-slide">
-            <span class="svc-mark" data-en="Presence">Presencia</span>
-            <h3 data-en="Professional websites">Sitios web profesionales</h3>
-            <p data-en="A web address of your own that presents your business, your services and how to reach you. Fast, clear, designed for phones first and optimised for search engines — and, if you need it, with a panel to update your products, prices and photos yourself.">Una dirección propia que presenta tu negocio, tus servicios y tus datos de contacto. Rápidos, claros, pensados primero para el celular, optimizados para buscadores y, si lo necesitás, con un panel para actualizar vos mismo productos, precios y fotos.</p>
-          </div>
-          <div class="hc-slide">
-            <span class="svc-mark" data-en="Continuity">Continuidad</span>
-            <h3 data-en="Support and growth">Soporte y evolución</h3>
-            <p data-en="The system grows with your business: we add adjustments and new features as you need them, with support for any question.">El sistema evoluciona con tu negocio: incorporamos ajustes y nuevas funciones a medida que las necesitás, con soporte ante cualquier consulta.</p>
-          </div>
-        </div>
-      </div>
-      <button class="hc-arrow hc-next" type="button" aria-label="Siguiente">→</button>
-      <div class="hc-dots">
-        <button class="hc-dot active" type="button" aria-label="1"></button>
-        <button class="hc-dot" type="button" aria-label="2"></button>
-        <button class="hc-dot" type="button" aria-label="3"></button>
-        <button class="hc-dot" type="button" aria-label="4"></button>
-      </div>
     </div>
 
   </div>
@@ -1311,41 +1230,6 @@ html, body{overflow-x:clip;} /* que lo que entra de costado no haga correr la p�
 
 <script>
 (function(){
-  var track = document.querySelector('.hc-slides');
-  var slides = document.querySelectorAll('.hc-slide');
-  var dots = document.querySelectorAll('.hc-dot');
-  var prevBtn = document.querySelector('.hc-prev');
-  var nextBtn = document.querySelector('.hc-next');
-  if (track && slides.length) {
-    var idx = 0;
-    function go(n){
-      idx = (n + slides.length) % slides.length;
-      track.style.transform = 'translateX(-' + (idx * 100) + '%)';
-      dots.forEach(function(d,i){ d.classList.toggle('active', i === idx); });
-      slides.forEach(function(s,i){ s.classList.toggle('active', i === idx); });
-    }
-    slides[0].classList.add('active');
-    // Pasa solo cada 3,5 s. Si alguien toca una flecha, un punto o desliza
-    // con el dedo, se frena un rato para dejar leer y después sigue solo.
-    // (Antes cualquier toque al pasar scrolleando lo frenaba para siempre.)
-    var auto, resume, carousel = document.querySelector('.hero-carousel');
-    function startAuto(){ clearInterval(auto); auto = setInterval(function(){ go(idx + 1); }, 3500); }
-    function pauseAuto(){ clearInterval(auto); clearTimeout(resume); resume = setTimeout(startAuto, 9000); }
-    startAuto();
-    prevBtn.addEventListener('click', function(){ pauseAuto(); go(idx - 1); });
-    nextBtn.addEventListener('click', function(){ pauseAuto(); go(idx + 1); });
-    dots.forEach(function(d,i){ d.addEventListener('click', function(){ pauseAuto(); go(i); }); });
-    carousel.addEventListener('mouseenter', function(){ clearInterval(auto); clearTimeout(resume); });
-    carousel.addEventListener('mouseleave', startAuto);
-    var x0 = null, y0 = 0;
-    carousel.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
-    carousel.addEventListener('touchend', function(e){
-      if (x0 === null) return;
-      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-      x0 = null;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)){ pauseAuto(); go(idx + (dx < 0 ? 1 : -1)); }
-    }, {passive:true});
-  }
   var langBtn = document.getElementById('langBtn');
   var htmlRoot = document.getElementById('htmlRoot');
   var pageTitle = document.getElementById('pageTitle');
@@ -1564,7 +1448,7 @@ html, body{overflow-x:clip;} /* que lo que entra de costado no haga correr la p�
   if(still || !('IntersectionObserver' in window)) return;
 
   // Bloques que aparecen al bajar; los hermanos entran escalonados.
-  var groups = ['.wa-chip', '#trabajo', '.hero-carousel', '.trust-item', '.band-quote', '.step', '.sec-head', '.tier', '.budget-note', '.pay-head', '.pay-list li', '.contact-copy', '#form'];
+  var groups = ['.wa-chip', '#trabajo', '.trust-item', '.band-quote', '.step', '.sec-head', '.tier', '.budget-note', '.pay-head', '.pay-list li', '.contact-copy', '#form'];
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(e){
       if(!e.isIntersecting) return;

@@ -302,6 +302,11 @@ p{text-wrap:pretty;}
 .feats li{font-size:.92rem; color:var(--humo); padding:11px 0 11px 26px; border-bottom:1px solid var(--crema-2); position:relative;}
 .feats li:last-child{border-bottom:none;}
 .feats li::before{content:'+'; position:absolute; left:0; top:11px; font-family:var(--f-mono); font-size:.78rem; color:var(--oro-deep);}
+/* cada proyecto muestra 4 funciones; el resto se abre con el botón (lo arma el script: sin JS se ven todas) */
+.feats.corto li:nth-child(n+5){display:none;}
+.feats.corto li:nth-child(4){border-bottom:none;}
+.feats-more{margin-top:14px; font-family:var(--f-mono); font-size:.66rem; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; padding:10px 14px; border-radius:2px; border:1px solid var(--verde-linea); background:transparent; color:var(--verde-deep); transition:border-color .2s, background .2s;}
+.feats-more:hover{border-color:var(--verde); background:var(--verde-tinte);}
 .tags{display:flex; flex-wrap:wrap; gap:7px; margin-top:16px;}
 .tags span{font-family:var(--f-mono); font-size:.6rem; letter-spacing:.09em; text-transform:uppercase; color:var(--humo); border:1px solid var(--filo); padding:5px 9px; border-radius:2px;}
 
@@ -655,8 +660,13 @@ section[id], article[id], #trabajo{scroll-margin-top:96px;}
   .hc-prev{left:calc(50% - 100px);}
   .hc-next{right:calc(50% - 100px);}
   .hc-dots{min-height:40px; align-items:center;}
-  /* capturas de celular: todas del mismo tamaño aunque quede una sola en la fila */
-  .phone-frame{flex:0 1 calc(50% - 8px);}
+  /* capturas en una sola fila (tres celulares, o la tablet y dos celulares): ocupan
+     mucho menos alto y se agrandan al tocarlas */
+  .shot-frames{gap:12px;}
+  .phone-frame{flex:0 1 calc((100% - 24px) / 3); max-width:none; border-width:6px; border-radius:18px;}
+  .phone-frame:first-child:nth-last-child(2), .phone-frame:first-child:nth-last-child(2) ~ .phone-frame{flex-basis:calc((100% - 12px) / 2); max-width:150px;}
+  .tablet-frame{flex:0 1 calc(44% - 8px); max-width:none; border-width:10px; border-radius:16px;}
+  .tablet-frame ~ .phone-frame{flex-basis:calc(28% - 8px);}
   /* botón de proyecto alineado a la izquierda bajo el título */
   .case-link{margin-left:0;}
   /* que el botón de WhatsApp no tape el final de la página */
@@ -895,10 +905,10 @@ html, body{overflow-x:clip;} /* que lo que entra de costado no haga correr la p�
           <p class="case-lead" data-en="A platform for ordering a taxi, already operating in Mar del Plata and built end to end: the passenger app, the driver app and the admin panel, all connected in real time. Passengers order from their phone, see the estimated fare before confirming and follow the taxi on the map right to their door.">Plataforma para pedir taxi, ya operando en Mar del Plata y desarrollada de punta a punta: la app del pasajero, la del chofer y el panel de administración, conectados en tiempo real. El pasajero pide desde el celular, ve el precio estimado antes de confirmar y sigue al taxi en el mapa hasta su puerta.</p>
           <ul class="feats">
             <li data-en="Two Android apps on Google Play, one for the passenger and one for the driver, plus an admin panel">Dos apps para Android en Google Play, una para el pasajero y otra para el chofer, más un panel de administración</li>
-            <li data-en="The destination is typed or spoken into the microphone, with saved addresses and stops along the way">El destino se escribe o se dice por el micrófono, con direcciones guardadas y paradas en el camino</li>
             <li data-en="Estimated fare before confirming, worked out on the official taximeter rate">Precio estimado antes de confirmar, calculado sobre la tarifa oficial del taxímetro</li>
-            <li data-en="The request goes to the nearest taxi, with a phone notification even when the app is closed">El pedido le llega al taxi más cercano, con aviso al celular aunque la app esté cerrada</li>
             <li data-en="You watch the taxi coming on the map in real time: which licence it is, who is driving and how long it will take">El taxi se ve venir en el mapa en tiempo real: qué licencia es, quién maneja y cuánto falta</li>
+            <li data-en="The request goes to the nearest taxi, with a phone notification even when the app is closed">El pedido le llega al taxi más cercano, con aviso al celular aunque la app esté cerrada</li>
+            <li data-en="The destination is typed or spoken into the microphone, with saved addresses and stops along the way">El destino se escribe o se dice por el micrófono, con direcciones guardadas y paradas en el camino</li>
             <li data-en="Chat with text and voice messages between passenger and driver, translated automatically between English and Spanish">Chat con mensajes y audios entre pasajero y chofer, traducido solo entre inglés y castellano</li>
             <li data-en="Live trip sharing with a link, and a notification to parents when their children travel">Viaje compartido en vivo con un link, y aviso a madres y padres cuando viajan sus hijos</li>
             <li data-en="Two-way rating using the three lights of a traffic light">Calificación de ida y vuelta con las tres luces del semáforo</li>
@@ -1496,6 +1506,29 @@ html, body{overflow-x:clip;} /* que lo que entra de costado no haga correr la p�
     });
   }, {threshold:.4}).observe(box);
   tabs.forEach(function(t){ t.addEventListener('click', function(){ tabs[0].dataset.tocado = '1'; }); });
+})();
+</script>
+<script>
+(function(){
+  // Proyectos más cortos: 4 funciones a la vista y un botón para ver el resto.
+  var VISIBLES = 4;
+  document.querySelectorAll('.case .feats').forEach(function(ul){
+    var n = ul.children.length;
+    if (n <= VISIBLES) return;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'feats-more';
+    function label(){
+      var open = !ul.classList.contains('corto');
+      var es = open ? '− Ver menos' : '+ Ver las ' + n + ' funciones';
+      var en = open ? '− See less' : '+ See all ' + n + ' features';
+      btn.setAttribute('data-es', es); btn.setAttribute('data-en', en);
+      btn.textContent = document.documentElement.lang === 'en' ? en : es;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    ul.classList.add('corto'); label();
+    btn.addEventListener('click', function(){ ul.classList.toggle('corto'); label(); });
+    ul.parentNode.insertBefore(btn, ul.nextSibling);
+  });
 })();
 </script>
 <div class="shot-viewer" id="shot-viewer" role="dialog" aria-modal="true" aria-label="Captura ampliada"><button type="button" aria-label="Cerrar">&times;</button><img alt=""></div>

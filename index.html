@@ -707,8 +707,8 @@ section[id], article[id], #trabajo{scroll-margin-top:96px;}
 .scroll-cue{animation:cueBob 2.4s ease-in-out infinite;}
 @keyframes cueBob{0%,100%{transform:translateY(0);}50%{transform:translateY(4px);}}
 
-/* WhatsApp: una onda cada tanto para que se note */
-.wa-float::before{content:''; position:absolute; inset:0; border-radius:50%; background:#25D366; z-index:-1; animation:waPulse 3.2s 3s ease-out infinite;}
+/* WhatsApp: tres ondas al entrar para que se note, y después queda quieto */
+.wa-float::before{content:''; position:absolute; inset:0; border-radius:50%; background:#25D366; z-index:-1; opacity:0; animation:waPulse 3.2s 3s ease-out 3;}
 @keyframes waPulse{0%{transform:scale(1); opacity:.55;}70%,100%{transform:scale(1.7); opacity:0;}}
 
 html, body{overflow-x:clip;}

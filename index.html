@@ -83,7 +83,7 @@
   --f-mono:'Azeret Mono', monospace;
 
   --gut:clamp(20px, 4vw, 56px);
-  --maxw:1180px;
+  --maxw:1400px;
 }
 
 *{box-sizing:border-box; margin:0; padding:0;}
@@ -154,7 +154,7 @@ p{text-wrap:pretty;}
   background:var(--papel);
 }
 .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(36px,6vw,72px); align-items:center;}
-.hero h1{font-size:clamp(2.3rem,4.6vw,3.5rem); margin:0; line-height:1.06;}
+.hero h1{font-size:clamp(2.3rem,4.6vw,4.3rem); margin:0; line-height:1.06;}
 .hero h1 .hl{color:var(--oro-deep);}
 
 /* ---------- HERO: capturas reales al lado del titular ---------- */
@@ -173,7 +173,7 @@ p{text-wrap:pretty;}
 .hp-q{font-family:var(--f-display); font-size:clamp(1.12rem,1.7vw,1.32rem); line-height:1.45; color:var(--tinta);}
 .hp-a{margin-top:18px; padding-top:16px; border-top:1px dashed var(--filo); font-size:.95rem; font-weight:600;}
 
-.hero-sub{margin-top:26px; font-size:clamp(1.02rem,1.5vw,1.16rem); color:var(--humo); max-width:44ch;}
+.hero-sub{margin-top:26px; font-size:clamp(1.02rem,1.5vw,1.28rem); color:var(--humo); max-width:44ch;}
 .hero-sub strong{color:var(--tinta); font-weight:600;}
 .hero-actions{display:flex; gap:12px; margin-top:34px; flex-wrap:wrap;}
 .btn{
@@ -236,7 +236,7 @@ p{text-wrap:pretty;}
 .sec-head{margin-bottom:clamp(38px,5vw,58px);}
 .sec-head .eyebrow{display:block; margin-bottom:14px;}
 .sec-head h2{font-family:var(--f-display); font-weight:600; font-size:clamp(1.75rem,3.4vw,2.7rem); letter-spacing:-.022em; line-height:1.08;}
-.sec-head p{margin-top:14px; color:var(--humo);}
+.sec-head p{margin-top:14px; color:var(--humo); max-width:78ch;}
 
 
 /* ---------- PROYECTOS ---------- */
@@ -411,11 +411,11 @@ p{text-wrap:pretty;}
 }
 
 /* ---------- TIRA DE PROYECTOS (debajo del hero) ---------- */
-.marquee{overflow:hidden; border-top:1px solid var(--filo); border-bottom:1px solid var(--filo); margin:clamp(40px,5.5vw,64px) 0 0; background:var(--crema-2);}
-.marquee-track{display:flex; width:max-content; animation:marquee-scroll 44s linear infinite;}
+.marquee{overflow:hidden; border-top:1px solid var(--filo); border-bottom:1px solid var(--filo); margin:clamp(40px,5.5vw,64px) calc(50% - 50vw) 0; background:var(--crema-2);}
+.marquee-track{display:flex; width:max-content; min-width:200vw; animation:marquee-scroll 44s linear infinite;}
 .marquee:hover .marquee-track, .marquee:focus-within .marquee-track{animation-play-state:paused;}
 .marquee-item{
-  display:flex; align-items:center; gap:10px; white-space:nowrap;
+  flex:1 0 auto; display:flex; align-items:center; gap:10px; white-space:nowrap;
   padding:16px 34px; font-family:var(--f-display); font-size:1.05rem; font-weight:600;
   color:var(--tinta); border-right:1px solid var(--filo); cursor:pointer; text-decoration:none;
   transition:color .2s;
@@ -593,7 +593,7 @@ footer{border-top:1px solid var(--filo); padding:34px 0 44px;}
   /* tres celulares por fila; con tablet, la tablet y dos celulares */
   .phone-frame{flex:0 1 calc((100% - 32px) / 3); max-width:none;}
   /* si son solo dos celulares, un poco más grandes */
-  .phone-frame:first-child:nth-last-child(2), .phone-frame:first-child:nth-last-child(2) ~ .phone-frame{flex-basis:calc((100% - 16px) / 2); max-width:205px;}
+  .phone-frame:first-child:nth-last-child(2), .phone-frame:first-child:nth-last-child(2) ~ .phone-frame{flex-basis:calc((100% - 16px) / 2); max-width:240px;}
   .tablet-frame{flex:0 1 calc(44% - 11px); max-width:none;}
   .tablet-frame ~ .phone-frame{flex-basis:calc(28% - 11px);}
   .ambar-screens, .browser-frame{max-width:none; margin-bottom:0;}
@@ -811,7 +811,7 @@ html, body{overflow-x:clip;}
 
     <div id="trabajo" style="margin:0 auto; text-align:center;">
       <h2 class="display" style="font-size:clamp(1.8rem,3.2vw,2.45rem); margin:0 0 18px; text-wrap:balance;" data-en="Software built for real work.">Software pensado para el trabajo real.</h2>
-      <p style="font-size:clamp(1rem,1.4vw,1.1rem); line-height:1.6; color:var(--humo); margin:0; text-wrap:pretty;" data-en="Every tool we build starts from a concrete situation. None began as an abstract idea — each one started with someone saying &quot;this is costing me hours.&quot;">Cada herramienta que desarrollamos parte de una situación concreta. Ninguna nació de una idea abstracta: todas empezaron con alguien diciendo «esto me está haciendo perder horas».</p>
+      <p style="font-size:clamp(1rem,1.4vw,1.1rem); line-height:1.6; color:var(--humo); max-width:62ch; margin:0 auto; text-wrap:balance;" data-en="Every tool we build starts from a concrete situation. None began as an abstract idea — each one started with someone saying &quot;this is costing me hours.&quot;">Cada herramienta que desarrollamos parte de una situación concreta. Ninguna nació de una idea abstracta: todas empezaron con alguien diciendo «esto me está haciendo perder horas».</p>
     </div>
 
   </div>

@@ -454,9 +454,9 @@ p{text-wrap:pretty;}
 
 /* ---------- PRESUPUESTO ---------- */
 #presupuesto{background:var(--papel);}
-.budget-grid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(30px,5vw,64px); align-items:start;}
-.tiers{display:grid; gap:1px; background:var(--filo); border:1px solid var(--filo); border-top:3px solid var(--oro);}
-.tier{background:var(--crema); padding:20px 22px;}
+.budget-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(30px,4vw,56px); align-items:start; margin-top:clamp(34px,4vw,48px);}
+.tiers{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--filo); border:1px solid var(--filo); border-top:3px solid var(--oro);}
+.tier{background:var(--crema); padding:26px 24px;}
 
 /* ---------- WHATSAPP FLOTANTE ---------- */
 .wa-float{
@@ -483,16 +483,8 @@ p{text-wrap:pretty;}
 }
 .wa-chip:hover{background:var(--verde-tinte); border-color:var(--verde); transform:translateY(-2px);}
 .wa-chip .wa-chip-ico{font-size:1rem;}
-.tier h4{font-family:var(--f-display); font-size:1.12rem; font-weight:600; letter-spacing:-.015em; margin-bottom:7px;}
+.tier h4{font-family:var(--f-display); font-size:1.28rem; font-weight:600; letter-spacing:-.015em; margin-bottom:7px;}
 .tier p{font-size:.92rem; color:var(--humo);}
-.tier .scale{
-  font-family:var(--f-mono); font-size:.69rem; letter-spacing:.13em; text-transform:uppercase;
-  color:var(--oro-texto); display:block; margin-bottom:9px;
-}
-.budget-note{
-  margin-top:18px; padding-top:16px; border-top:1px dashed var(--filo);
-  font-size:.9rem; color:var(--humo); line-height:1.5;
-}
 html:lang(en) .only-es{display:none;}
 html:not(:lang(en)) .only-en{display:none;}
 .pay-head{
@@ -562,7 +554,7 @@ footer{border-top:1px solid var(--filo); padding:34px 0 44px;}
   .shot{max-width:460px;}
   .steps{grid-template-columns:1fr 1fr;}
   .contact-grid{grid-template-columns:1fr;}
-  .budget-grid{grid-template-columns:1fr; gap:38px;}
+  .tiers{grid-template-columns:1fr 1fr;}
 }
 @media (max-width:980px){
   .nav-links{
@@ -599,6 +591,8 @@ footer{border-top:1px solid var(--filo); padding:34px 0 44px;}
   .ambar-screens, .browser-frame{max-width:none; margin-bottom:0;}
 }
 @media (max-width:760px){
+  .tiers, .budget-grid{grid-template-columns:1fr;}
+  .tier{padding:18px 20px;}
   .trust-list{grid-template-columns:1fr 1fr; row-gap:24px;}
   .trust-item:nth-child(odd)::before{display:none;}
   .steps{grid-template-columns:1fr;}
@@ -1136,62 +1130,53 @@ html, body{overflow-x:clip;}
     <div class="sec-head">
       <div>
         <h2 data-en="How pricing works.">Cómo se calcula el presupuesto.</h2>
-        <p data-en="Every project is quoted on its actual scope, so we send you the final quote in writing after a first conversation. A website, an everyday app and a complete system each call for a different amount of work. These are the most common options:">Cada proyecto se cotiza según su alcance real, por eso el presupuesto final te lo enviamos por escrito después de una primera conversación. Un sitio web, una aplicación de uso diario y un sistema completo requieren niveles de trabajo distintos. Estas son las opciones más habituales:</p>
+        <p data-en="It depends on what you need. We talk, and you get the price in writing.">Depende de lo que necesites. Lo charlamos y te pasamos el precio por escrito.</p>
+      </div>
+    </div>
+
+    <div class="tiers">
+      <div class="tier">
+        <h4 data-en="Website">Sitio web</h4>
+        <p data-en="Your business online. The most accessible option.">Tu negocio en internet. La opción más accesible.</p>
+      </div>
+      <div class="tier">
+        <h4 data-en="Custom app">App a medida</h4>
+        <p data-en="Solves one specific task. One-off payment, and it&#39;s yours.">Resuelve una tarea puntual. Pago único, y es tuya.</p>
+      </div>
+      <div class="tier">
+        <h4 data-en="Online store">Tienda online</h4>
+        <p data-en="Catalogue and cart, with orders via WhatsApp.">Catálogo y carrito, con pedidos por WhatsApp.</p>
+      </div>
+      <div class="tier">
+        <h4 data-en="Complete system">Sistema completo</h4>
+        <p data-en="Several modules to run the whole business.">Varios módulos para manejar todo el negocio.</p>
       </div>
     </div>
 
     <div class="budget-grid">
       <div>
-        <div class="tiers">
-          <div class="tier">
-            <span class="scale" data-en="Starting point">Punto de partida</span>
-            <h4 data-en="Business website">Sitio web institucional</h4>
-            <p data-en="Your business presented clearly and professionally. It&#39;s the most accessible option and includes basic search engine optimisation (SEO).">Tu negocio presentado de forma clara y profesional. Es la opción más accesible e incluye la optimización básica para buscadores (SEO).</p>
-          </div>
-          <div class="tier">
-            <span class="scale" data-en="Mid-size project">Proyecto intermedio</span>
-            <h4 data-en="App for one specific task">Aplicación para una tarea específica</h4>
-            <p data-en="Sales, bookings, attendance or expenses — whichever task takes up most of your time today. One-off payment, and the app is yours. Web or native for Android.">Ventas, reservas, asistencia o gastos: la tarea que hoy más tiempo te consume. Pago único, y la aplicación es tuya. Web o nativa para Android.</p>
-          </div>
-          <div class="tier">
-            <span class="scale" data-en="Online sales">Venta online</span>
-            <h4 data-en="Online store">Tienda online</h4>
-            <p data-en="Catalogue, cart and orders that arrive ready to confirm on WhatsApp, as in the Vera Bocados project.">Catálogo, carrito y pedidos que llegan listos para confirmar por WhatsApp, como en el caso de Vera Bocados.</p>
-          </div>
-          <div class="tier">
-            <span class="scale" data-en="Full-scale project">Proyecto integral</span>
-            <h4 data-en="Complete management system">Sistema de gestión integral</h4>
-            <p data-en="Several integrated modules, offline operation, cloud backup and receipts, like the systems shown above.">Varios módulos integrados, funcionamiento sin conexión, respaldo en la nube y emisión de comprobantes, como los sistemas presentados más arriba.</p>
-          </div>
-          <div class="tier">
-            <span class="scale" data-en="Add-on service">Servicio adicional</span>
-            <h4 data-en="Local search visibility on Google">Posicionamiento local en Google</h4>
-            <p data-en="Setup and optimisation of your Google Business Profile, so your business can appear on Maps and in local searches, with photos, opening hours and a link to your site.">Configuración y optimización de tu Perfil de Negocio de Google, para que tu negocio pueda aparecer en Maps y en las búsquedas de tu zona, con fotos, horarios y enlace a tu sitio.</p>
-          </div>
-          <div class="tier">
-            <span class="scale" data-en="Optional">Opcional</span>
-            <h4 data-en="Website maintenance">Mantenimiento de la página</h4>
-            <p data-en="Regular updates of photos, prices and news on your website and your Google Business Profile, based on the material you send over WhatsApp. Monthly fee, no minimum term.">Actualización periódica de fotos, precios y novedades en tu sitio y en tu Perfil de Negocio de Google, a partir del material que envíes por WhatsApp. Abono mensual, sin permanencia.</p>
-          </div>
-        </div>
-        <p class="budget-note" data-en="You can always start with the essentials and add features later: the system grows in stages, at your pace.">Siempre podés empezar por lo esencial y sumar funciones más adelante: el sistema crece por etapas, a tu ritmo.</p>
-      </div>
-
-      <div>
         <span class="pay-head" data-en="Ways to pay">Formas de pago</span>
         <ul class="pay-list">
-          <li class="only-es" data-en="<strong>Transfer</strong> &#8212; from your bank or the payment app you use"><strong>Transferencia</strong> &#8212; desde tu banco, Mercado Pago o la billetera que uses</li>
-          <li class="only-es" data-en="<strong>Credit card</strong>"><strong>Tarjeta de crédito</strong></li>
-          <li class="only-en" data-en="<strong>Bank transfer in euros (SEPA)</strong> &#8212; for clients in Europe"><strong>Transferencia en euros (SEPA)</strong> &#8212; para clientes de Europa</li>
-          <li data-en="<strong>In stages</strong> &#8212; a deposit to get started and the rest on delivery"><strong>En etapas</strong> &#8212; un adelanto para arrancar y el resto contra entrega</li>
+          <li class="only-es" data-en="Transfer">Transferencia</li>
+          <li class="only-es" data-en="Credit card">Tarjeta de crédito</li>
+          <li class="only-en" data-en="Bank transfer in euros (SEPA)">Transferencia en euros (SEPA)</li>
+          <li data-en="A deposit, and the rest on delivery">Un adelanto y el resto contra entrega</li>
         </ul>
-        <span class="pay-head" style="margin-top:34px;" data-en="After delivery">Después de la entrega</span>
+      </div>
+      <div>
+        <span class="pay-head" data-en="Included">Incluido</span>
         <ul class="pay-list">
-          <li data-en="<strong>No monthly hosting fee</strong> &#8212; your site stays online with no fixed costs"><strong>Sin costo mensual de hosting</strong> &#8212; tu sitio queda publicado sin gastos fijos</li>
-          <li data-en="<strong>Domain management included</strong> &#8212; registration and setup of your web address, which belongs to you and is transferred to your name whenever you request it"><strong>Gestión del dominio incluida</strong> &#8212; registro y configuración de la dirección web, que es de tu propiedad y se transfiere a tu nombre cuando lo solicites</li>
-          <li data-en="<strong>30 days of free adjustments</strong> &#8212; after delivery, to fine-tune whatever needs it"><strong>30 días de ajustes sin cargo</strong> &#8212; después de la entrega, para afinar lo que haga falta</li>
-          <li data-en="<strong>Optional maintenance</strong> &#8212; a monthly fee that covers content updates"><strong>Mantenimiento opcional</strong> &#8212; abono mensual que incluye la actualización de contenidos</li>
-          <li data-en="<strong>New features</strong> &#8212; quoted separately, whenever you need them"><strong>Funciones nuevas</strong> &#8212; se presupuestan aparte, cuando las necesites</li>
+          <li data-en="Hosting with no monthly fee">Hosting sin costo mensual</li>
+          <li data-en="Domain management">Gestión del dominio</li>
+          <li data-en="30 days of free adjustments">30 días de ajustes sin cargo</li>
+        </ul>
+      </div>
+      <div>
+        <span class="pay-head" data-en="Optional">Opcional</span>
+        <ul class="pay-list">
+          <li data-en="Your business on Google Maps">Tu negocio en Google Maps</li>
+          <li data-en="Monthly maintenance, no minimum term">Mantenimiento mensual, sin permanencia</li>
+          <li data-en="New features, whenever you need them">Funciones nuevas, cuando las necesites</li>
         </ul>
       </div>
     </div>
@@ -1472,7 +1457,7 @@ html, body{overflow-x:clip;}
   if(still || !('IntersectionObserver' in window)) return;
 
   // Bloques que aparecen al bajar; los hermanos entran escalonados.
-  var groups = ['.hero-proof', '.wa-chip', '#trabajo', '.trust-item', '.band-quote', '.step', '.steps-note', '.sec-head', '.tier', '.budget-note', '.pay-head', '.pay-list li', '.contact-copy', '#form'];
+  var groups = ['.hero-proof', '.wa-chip', '#trabajo', '.trust-item', '.band-quote', '.step', '.steps-note', '.sec-head', '.tier', '.pay-head', '.pay-list li', '.contact-copy', '#form'];
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(e){
       if(!e.isIntersecting) return;
